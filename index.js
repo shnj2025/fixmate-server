@@ -17,6 +17,8 @@ const adminServicesRouter = require("./routes/adminServices");
 
 const bookingsRouter = require("./routes/bookings");
 
+const technicianBookingsRouter = require("./routes/technicianBookings");
+
 const app = express();
 const port = process.env.PORT || 5000;
 
@@ -58,6 +60,8 @@ app.use("/api/admin/services", adminServicesRouter);
 
 // ---------- Routes: bookings ----------
 app.use("/api/bookings", bookingsRouter);
+
+app.use("/api/bookings", technicianBookingsRouter);
 
 // ---------- Temporary test routes (we remove these later) ----------
 app.get("/api/test/me", verifyToken, (req, res) => res.json(req.user));
