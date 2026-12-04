@@ -1,11 +1,7 @@
-const dns = require("dns");
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
-
-
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-const { MongoClient, ServerApiVersion } = require("mongodb");
+const { getDb } = require("./db");
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -23,24 +19,6 @@ app.use(
   })
 );
 app.use(express.json());
-
-// ---------- MongoDB connection ----------
-const client = new MongoClient(process.env.MONGODB_URI, {
-  serverApi: {
-    version: ServerApiVersion.v1,
-    strict: true,
-    deprecationErrors: true,
-  },
-});
-
-let db;
-async function getDb() {
-  if (!db) {
-    await client.connect();
-    db = client.db("fixmate");
-  }
-  return db;
-}
 
 // ---------- Routes ----------
 app.get("/", (req, res) => {
