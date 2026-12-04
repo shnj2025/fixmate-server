@@ -17,6 +17,10 @@ async function getDb() {
   if (!db) {
     await client.connect();
     db = client.db("fixmate");
+    // a Stripe session can be saved only once
+    await db
+      .collection("payments")
+      .createIndex({ stripeSessionId: 1 }, { unique: true });
   }
   return db;
 }
