@@ -3,6 +3,13 @@ const express = require("express");
 const cors = require("cors");
 const { getDb } = require("./db");
 
+const {
+  verifyToken,
+  verifyCustomer,
+  verifyTechnician,
+  verifyAdmin,
+} = require("./middlewares/auth");
+
 const app = express();
 const port = process.env.PORT || 5000;
 
@@ -35,6 +42,18 @@ app.get("/api/health", async (req, res) => {
     res.status(500).json({ ok: false, message: "Database connection failed" });
   }
 });
+
+// ---------- Temporary test routes (we remove these later) ----------
+app.get("/api/test/me", verifyToken, (req, res) => res.json(req.user));
+app.get("/api/test/customer", verifyToken, verifyCustomer, (req, res) =>
+  res.json({ ok: true })
+);
+app.get("/api/test/technician", verifyToken, verifyTechnician, (req, res) =>
+  res.json({ ok: true })
+);
+app.get("/api/test/admin", verifyToken, verifyAdmin, (req, res) =>
+  res.json({ ok: true })
+);
 
 // ---------- Start server ----------
 if (require.main === module) {
