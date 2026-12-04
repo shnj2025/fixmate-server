@@ -10,6 +10,8 @@ const {
   verifyAdmin,
 } = require("./middlewares/auth");
 
+const servicesRouter = require("./routes/services");
+
 const app = express();
 const port = process.env.PORT || 5000;
 
@@ -42,6 +44,9 @@ app.get("/api/health", async (req, res) => {
     res.status(500).json({ ok: false, message: "Database connection failed" });
   }
 });
+
+// ---------- Routes: services ----------
+app.use("/api/services", servicesRouter);
 
 // ---------- Temporary test routes (we remove these later) ----------
 app.get("/api/test/me", verifyToken, (req, res) => res.json(req.user));
