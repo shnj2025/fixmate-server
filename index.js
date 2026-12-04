@@ -15,6 +15,8 @@ const servicesRouter = require("./routes/services");
 const technicianServicesRouter = require("./routes/technicianServices");
 const adminServicesRouter = require("./routes/adminServices");
 
+const bookingsRouter = require("./routes/bookings");
+
 const app = express();
 const port = process.env.PORT || 5000;
 
@@ -53,6 +55,10 @@ app.get("/api/health", async (req, res) => {
 app.use("/api/services", technicianServicesRouter);
 app.use("/api/services", servicesRouter);
 app.use("/api/admin/services", adminServicesRouter);
+
+// ---------- Routes: bookings ----------
+app.use("/api/bookings", bookingsRouter);
+
 // ---------- Temporary test routes (we remove these later) ----------
 app.get("/api/test/me", verifyToken, (req, res) => res.json(req.user));
 app.get("/api/test/customer", verifyToken, verifyCustomer, (req, res) =>
